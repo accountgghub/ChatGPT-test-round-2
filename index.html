@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SNIPER TANK</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+  <div id="game">
+    <div id="menu" class="screen">
+      <div class="menu-panel">
+        <div class="eyebrow">ARMORED COMBAT SIMULATION</div>
+        <h1>SNIPER <span>TANK</span></h1>
+        <p class="subtitle">TWO MODES. ONE BATTLEFIELD. COMPLETE THE MISSION.</p>
+        <button id="startButton" class="main-button">DEPLOY TO BATTLE</button>
+        <div class="menu-controls">
+          <span>WASD — DRIVE</span>
+          <span>MOUSE — AIM</span>
+          <span>E — SWITCH MODE</span>
+          <span>ESC — PAUSE</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="hud" class="hidden">
+      <div class="top-bar">
+        <div class="brand">SNIPER <b>TANK</b></div>
+        <div class="mission-info">
+          <span class="small-label">CURRENT OPERATION</span>
+          <strong id="missionName">OPERATION IRON HORIZON</strong>
+        </div>
+        <div class="wave-info">
+          <span class="small-label">WAVE</span>
+          <strong id="waveNumber">01</strong>
+        </div>
+        <div class="score-info">
+          <span class="small-label">SCORE</span>
+          <strong id="score">000000</strong>
+        </div>
+      </div>
+
+      <div class="left-panel">
+        <div class="panel-title">VEHICLE STATUS</div>
+        <div class="stat-row"><span>HULL INTEGRITY</span><b id="healthText">100%</b></div>
+        <div class="bar"><div id="healthBar" class="bar-fill health"></div></div>
+        <div class="stat-row"><span>ARMOR</span><b id="armorText">100%</b></div>
+        <div class="bar"><div id="armorBar" class="bar-fill armor"></div></div>
+        <div class="stat-row"><span>ENGINE</span><b id="speedText">0 KM/H</b></div>
+        <div class="mode-box">
+          <span class="small-label">ACTIVE SYSTEM</span>
+          <strong id="modeText">TANK MODE</strong>
+          <span class="mode-hint">PRESS E TO SWITCH</span>
+        </div>
+      </div>
+
+      <div class="right-panel">
+        <div class="panel-title">MISSION OBJECTIVES</div>
+        <div id="objectiveText">Eliminate enemy units</div>
+        <div class="objective-count" id="objectiveCount">0 / 5</div>
+        <div class="panel-title minimap-title">TACTICAL MAP</div>
+        <canvas id="minimap" width="180" height="180"></canvas>
+        <div class="map-legend"><span>● YOU</span><span>● HOSTILE</span></div>
+      </div>
+
+      <div id="crosshair" class="crosshair">
+        <span></span><i></i>
+      </div>
+
+      <div id="scope">
+        <div class="scope-ring">
+          <div class="scope-cross horizontal"></div>
+          <div class="scope-cross vertical"></div>
+          <div class="scope-center"></div>
+          <div class="scope-label">SNIPER SYSTEM // 4X</div>
+          <div class="scope-range">RANGE: <span id="rangeText">---</span></div>
+        </div>
+      </div>
+
+      <div class="bottom-center">
+        <div class="ammo-panel">
+          <div class="ammo-type" id="ammoType">CANNON SHELLS</div>
+          <strong id="ammoCount">12</strong>
+          <span id="reloadText">READY</span>
+        </div>
+      </div>
+
+      <div class="bottom-left">
+        <span class="key">W A S D</span> DRIVE
+        <span class="key">SPACE</span> BRAKE
+        <span class="key">E</span> SWITCH
+      </div>
+
+      <div class="notification" id="notification"></div>
+      <div class="damage-overlay" id="damageOverlay"></div>
+    </div>
+
+    <div id="pauseMenu" class="screen hidden">
+      <div class="menu-panel">
+        <div class="eyebrow">SIMULATION SUSPENDED</div>
+        <h1>PAUSED</h1>
+        <button id="resumeButton" class="main-button">RESUME</button>
+        <button id="restartButton" class="secondary-button">RESTART MISSION</button>
+        <div class="settings">
+          <label for="volumeSlider">AUDIO VOLUME</label>
+          <input id="volumeSlider" type="range" min="0" max="100" value="35">
+        </div>
+        <p class="pause-help">Press ESC to resume</p>
+      </div>
+    </div>
+
+    <div id="endMenu" class="screen hidden">
+      <div class="menu-panel">
+        <div class="eyebrow" id="endEyebrow">MISSION REPORT</div>
+        <h1 id="endTitle">MISSION COMPLETE</h1>
+        <p id="endMessage">The battlefield is secure.</p>
+        <div class="final-score">FINAL SCORE <strong id="finalScore">000000</strong></div>
+        <button id="nextButton" class="main-button">CONTINUE</button>
+        <button id="endRestartButton" class="secondary-button">RESTART</button>
+      </div>
+    </div>
+
+    <div id="loading" class="loading">INITIALIZING BATTLEFIELD...</div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
